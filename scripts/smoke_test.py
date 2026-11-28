@@ -35,9 +35,15 @@ def main() -> int:
         "powerbi_customer_scores.csv",
         "figures/pr_curve.png", "figures/calibration.png",
         "figures/confusion_dev.png", "figures/segment_recall.png",
+        "figures/before_after.png",
     ]
     for rel in required:
         check(f"artifact:{rel}", (art / rel).exists())
+
+    root = project_root()
+    for rel in ("R03_Churn_Walkthrough_EN.pdf", "R03_Churn_Evaluation_OnePager.pdf",
+                "index.html"):
+        check(f"employer:{rel}", (root / rel).exists())
 
     metrics = load_json(art / "metrics.json")
     te = metrics["models"]["gbm_calibrated"]["test"]
@@ -84,11 +90,12 @@ def main() -> int:
     except SchemaError as exc:  # pragma: no cover
         check("schema:extra_dropped", False, str(exc))
 
-    root = project_root()
     for rel in ("app.py", "src/config.py", "src/schema.py", "src/data.py",
                 "src/splits.py", "src/models.py", "src/evaluation.py",
                 "src/inference.py", "src/artifacts.py",
-                "scripts/train_evaluate.py", "scripts/smoke_test.py"):
+                "scripts/train_evaluate.py", "scripts/smoke_test.py",
+                "scripts/make_onepager.py", "scripts/make_walkthrough_en.py",
+                "scripts/make_site.py"):
         try:
             py_compile.compile(str(root / rel), doraise=True)
             check(f"compile:{rel}", True)
