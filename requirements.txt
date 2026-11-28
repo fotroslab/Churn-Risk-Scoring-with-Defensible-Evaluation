@@ -1,0 +1,12 @@
+# R03 direct dependencies (tested versions). Full lock: requirements-lock.txt.
+# Tested on Python 3.13.18. For Streamlit Community Cloud, pick a supported
+# 3.11+ runtime at deploy time; see DEPLOYMENT.md.
+pandas==2.2.3
+numpy==2.3.5
+scikit-learn==1.6.1
+scipy==1.17.1
+matplotlib==3.11.2
+streamlit==1.67.0
+joblib==1.5.3
+pytest==9.0.3
+fpdf2==2.9.0

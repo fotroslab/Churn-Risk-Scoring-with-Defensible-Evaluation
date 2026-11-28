@@ -1,0 +1,32 @@
+{
+  "coverage_rows": 7043,
+  "coverage_unique": 7043,
+  "customer_overlap_between_splits": false,
+  "fractions": {
+    "development": 0.2,
+    "test": 0.2,
+    "train": 0.6
+  },
+  "label": "churn_label (1 = Yes, 0 = No)",
+  "method": "stratified_shuffle_split",
+  "note": "Cross-sectional snapshot: static benchmark. No time-based claims.",
+  "random_state": 42,
+  "splits": {
+    "development": {
+      "n": 1409,
+      "positives": 374,
+      "prevalence": 0.2654364797728886
+    },
+    "test": {
+      "n": 1409,
+      "positives": 374,
+      "prevalence": 0.2654364797728886
+    },
+    "train": {
+      "n": 4225,
+      "positives": 1121,
+      "prevalence": 0.26532544378698225
+    }
+  },
+  "temporal_validity": false
+}

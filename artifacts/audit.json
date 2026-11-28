@@ -1,0 +1,104 @@
+{
+  "categorical_levels": {
+    "Contract": [
+      "Month-to-month",
+      "One year",
+      "Two year"
+    ],
+    "Dependents": [
+      "No",
+      "Yes"
+    ],
+    "DeviceProtection": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "InternetService": [
+      "DSL",
+      "Fiber optic",
+      "No"
+    ],
+    "MultipleLines": [
+      "No",
+      "No phone service",
+      "Yes"
+    ],
+    "OnlineBackup": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "OnlineSecurity": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "PaperlessBilling": [
+      "No",
+      "Yes"
+    ],
+    "Partner": [
+      "No",
+      "Yes"
+    ],
+    "PaymentMethod": [
+      "Bank transfer (automatic)",
+      "Credit card (automatic)",
+      "Electronic check",
+      "Mailed check"
+    ],
+    "PhoneService": [
+      "No",
+      "Yes"
+    ],
+    "StreamingMovies": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "StreamingTV": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "TechSupport": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "gender": [
+      "Female",
+      "Male"
+    ]
+  },
+  "duplicate_ids": 0,
+  "forbidden_columns_present": [],
+  "label_counts": {
+    "No": 5174,
+    "Yes": 1869
+  },
+  "n_columns": 21,
+  "n_rows": 7043,
+  "negative_monthly": 0,
+  "negative_tenure": 0,
+  "negative_total": 0,
+  "numeric_ranges": {
+    "MonthlyCharges": [
+      18.25,
+      118.75
+    ],
+    "TotalCharges": [
+      18.8,
+      8684.8
+    ],
+    "tenure": [
+      0.0,
+      72.0
+    ]
+  },
+  "prevalence": 0.2653698707936959,
+  "tenure_zero": 11,
+  "total_charges_blank": 11,
+  "total_charges_nan_after_coerce": 11
+}

@@ -1,0 +1,185 @@
+{
+  "label_gate": {
+    "calibration_base_kept_frozen": true,
+    "calibration_method": "sigmoid",
+    "gbm_params": {
+      "l2_regularization": 1.0,
+      "learning_rate": 0.06,
+      "max_iter": 150,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "random_state": 42
+    },
+    "lr_params": {
+      "C": 1.0,
+      "max_iter": 1000
+    },
+    "path": "static_benchmark",
+    "random_state": 42,
+    "temporal_validity": false
+  },
+  "models": {
+    "gbm_calibrated": {
+      "development": {
+        "at_frozen_threshold": {
+          "accuracy": 0.7459190915542938,
+          "f1": 0.6263048016701461,
+          "fn": 74,
+          "fp": 284,
+          "precision": 0.5136986301369864,
+          "recall": 0.8021390374331551,
+          "threshold": 0.2720349505394305,
+          "tn": 751,
+          "tp": 300
+        },
+        "brier": 0.14043184450181942,
+        "log_loss": 0.43095754402085856,
+        "pr_auc": 0.6280682504998365,
+        "recall_at_capacity": {
+          "captured_churners": 189,
+          "k": 300,
+          "population": 1409,
+          "precision_at_k": 0.63,
+          "recall": 0.5053475935828877,
+          "total_churners": 374
+        },
+        "roc_auc": 0.831712263297941
+      },
+      "test": {
+        "at_frozen_threshold": {
+          "accuracy": 0.7416607523066004,
+          "f1": 0.6119402985074627,
+          "fn": 87,
+          "fp": 277,
+          "precision": 0.5088652482269503,
+          "recall": 0.767379679144385,
+          "threshold": 0.2720349505394305,
+          "tn": 758,
+          "tp": 287
+        },
+        "brier": 0.14077380143826293,
+        "log_loss": 0.42933966318862393,
+        "pr_auc": 0.6281274133160323,
+        "recall_at_capacity": {
+          "captured_churners": 189,
+          "k": 300,
+          "population": 1409,
+          "precision_at_k": 0.63,
+          "recall": 0.5053475935828877,
+          "total_churners": 374
+        },
+        "roc_auc": 0.8329148260094552
+      }
+    },
+    "lr": {
+      "development": {
+        "at_frozen_threshold": {
+          "accuracy": 0.7437899219304471,
+          "f1": 0.6130760986066452,
+          "fn": 88,
+          "fp": 273,
+          "precision": 0.5116279069767442,
+          "recall": 0.7647058823529411,
+          "threshold": 0.2720349505394305,
+          "tn": 762,
+          "tp": 286
+        },
+        "brier": 0.13810591225359325,
+        "log_loss": 0.42860533272617307,
+        "pr_auc": 0.6422751776911828,
+        "recall_at_capacity": {
+          "captured_churners": 198,
+          "k": 300,
+          "population": 1409,
+          "precision_at_k": 0.66,
+          "recall": 0.5294117647058824,
+          "total_churners": 374
+        },
+        "roc_auc": 0.8359877547857087
+      },
+      "test": {
+        "at_frozen_threshold": {
+          "accuracy": 0.7459190915542938,
+          "f1": 0.6191489361702128,
+          "fn": 83,
+          "fp": 275,
+          "precision": 0.5141342756183745,
+          "recall": 0.7780748663101604,
+          "threshold": 0.2720349505394305,
+          "tn": 760,
+          "tp": 291
+        },
+        "brier": 0.1377585821985496,
+        "log_loss": 0.4198137951316161,
+        "pr_auc": 0.6337547111350025,
+        "recall_at_capacity": {
+          "captured_churners": 198,
+          "k": 300,
+          "population": 1409,
+          "precision_at_k": 0.66,
+          "recall": 0.5294117647058824,
+          "total_churners": 374
+        },
+        "roc_auc": 0.8427652483918469
+      }
+    },
+    "majority": {
+      "development": {
+        "accuracy": 0.7345635202271115,
+        "f1": 0.0,
+        "fn": 374,
+        "fp": 0,
+        "note": "Constant hard labels; ranking/probability metrics not applicable.",
+        "precision": 0.0,
+        "recall": 0.0,
+        "tn": 1035,
+        "tp": 0
+      },
+      "test": {
+        "accuracy": 0.7345635202271115,
+        "f1": 0.0,
+        "fn": 374,
+        "fp": 0,
+        "note": "Constant hard labels; ranking/probability metrics not applicable.",
+        "precision": 0.0,
+        "recall": 0.0,
+        "tn": 1035,
+        "tp": 0
+      }
+    },
+    "prevalence": {
+      "development": {
+        "brier": 0.19497996730765565,
+        "log_loss": 0.5786668716736689,
+        "pr_auc_no_skill": 0.2654364797728886,
+        "roc_auc_no_skill": 0.5
+      },
+      "test": {
+        "brier": 0.19497996730765563,
+        "log_loss": 0.5786668716736688,
+        "pr_auc_no_skill": 0.2654364797728886,
+        "roc_auc_no_skill": 0.5
+      }
+    }
+  },
+  "review_capacity_k": 300,
+  "threshold": {
+    "accuracy": 0.7459190915542938,
+    "f1": 0.6263048016701461,
+    "fn": 74,
+    "fp": 284,
+    "n_candidates": 1401,
+    "policy": "max_f1_on_development",
+    "precision": 0.5136986301369864,
+    "recall": 0.8021390374331551,
+    "threshold": 0.2720349505394305,
+    "tn": 751,
+    "tp": 300
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "python": "3.13.18",
+    "scikit_learn": "1.6.1"
+  }
+}
