@@ -7,6 +7,13 @@ a locked label definition, leakage controls, baselines before any challenger,
 calibrated probabilities, recall at a stated review capacity, and published
 segment-level errors. Built from a public 7,043-customer snapshot.
 
+## View the result (no tools needed)
+
+- Website: open `index.html` in any browser, or the GitHub Pages URL.
+- Full story: `R03_Churn_Walkthrough_EN.pdf` (problem to results, with figures).
+- Two-page summary: `R03_Churn_Evaluation_OnePager.pdf`.
+- Interactive review: run the Streamlit app (see Quickstart).
+
 ## What this is
 
 - Problem: spot likely churners before they leave, without fooling yourself
@@ -37,9 +44,17 @@ illustrative, not a real team size. Full numbers: `docs/MODEL_REPORT.md`,
 ```bash
 pip install -r requirements.txt
 python scripts/train_evaluate.py   # rebuilds every artifact and report
-python scripts/smoke_test.py       # 30+ checks: artifacts, inference, schema
+python scripts/smoke_test.py       # checks: artifacts, inference, schema
 python -m pytest tests/ -q         # leakage/split/schema unit tests
 python -m streamlit run app.py     # analyst review app
+```
+
+Rebuild the employer files after retraining:
+
+```bash
+python scripts/make_walkthrough_en.py  # full walkthrough PDF + before/after figure
+python scripts/make_onepager.py        # two-page summary PDF
+python scripts/make_site.py            # single-file website (index.html)
 ```
 
 Interactive runner: `notebooks/01_train_evaluate.ipynb`.
@@ -47,9 +62,12 @@ Interactive runner: `notebooks/01_train_evaluate.ipynb`.
 ## Project layout
 
 ```text
+index.html              single-file project website (generated, GitHub Pages ready)
+R03_Churn_Walkthrough_EN.pdf  full visual walkthrough, English (generated)
+R03_Churn_Evaluation_OnePager.pdf  two-page summary (generated)
 app.py                  Streamlit review app (Overview, Scores, Evaluation, Errors, Notes)
 src/                    config, schema, data, splits, models, evaluation, inference
-scripts/                train_evaluate.py, smoke_test.py
+scripts/                training, smoke test, PDF and site builders
 notebooks/              thin reproducibility runner
 data/raw/               vendored IBM CSV (Apache 2.0, hashed, pinned commit)
 data/processed/         regenerated 60/20/20 splits
@@ -74,8 +92,8 @@ Apache License 2.0, pinned commit d5371f5 (2020-06-25), SHA-256
 
 ## Deploy
 
-See `DEPLOYMENT.md`. Local preview, public deployment, and custom domain are
-three different states; only local preview is verified in this repo.
+See `DEPLOYMENT.md`. Upload the CONTENTS of this folder (not the folder
+itself) so the repo root shows `app.py` and `index.html`.
 
 ## Maker
 
